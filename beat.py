@@ -63,5 +63,8 @@ if sys.argv[1:] == ["--test"]:
     test()
 else:
     for file in sys.argv[1:]:
+        if soundfile.info(file).duration < 8:
+            print("too short to measure:", os.path.basename(file))
+            continue
         m = measure(*soundfile.read(file))
         print(f"bpm {m['bpm']:5.1f}  steady {m['steady']:.2f}  bar {m['bar']:.2f}  fits {m['fits']:.2f}  key {m['key']:2}  level {' '.join(f'{v:.0f}' for v in m['level'])}  {os.path.basename(file)}")
