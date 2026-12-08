@@ -1,0 +1,35 @@
+{
+  "name": "pixel-video-kit",
+  "version": "1.0.0",
+  "description": "Make short upright videos with code: pictures, music, sounds and voices",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/media": "4.0.549",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.549",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "sound": "node sound.mjs",
+    "render": "remotion render plant-pal out/plant-pal.mp4 --codec=h264 --crf=16 --audio-bitrate=256k --color-space=bt709",
+    "test": "eslint src && tsc"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
