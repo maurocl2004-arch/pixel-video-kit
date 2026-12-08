@@ -130,6 +130,15 @@ call to thank you, but I will be happy.
 <a href="https://ko-fi.com/mauroclaessens"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="40" alt="Buy me a coffee at ko-fi.com"></a>
 
 <!-- donate -->
+
+<img src="docs/donate.png" width="600" alt="A QR code for your banking app. The name and the account number are below.">
+
+Are you reading this on your phone? Then copy the account number of mauro claessens:
+
+```text
+BE27 0018 7658 8773
+```
+
 <!-- /donate -->
 
 ## More from the same desk
