@@ -129,6 +129,9 @@ call to thank you, but I will be happy.
 
 <a href="https://ko-fi.com/mauroclaessens"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="40" alt="Buy me a coffee at ko-fi.com"></a>
 
+<!-- donate -->
+<!-- /donate -->
+
 ## More from the same desk
 
 - [Pixel Theater](https://github.com/maurocl2004-arch/pixel-theater): a tiny office on your Mac for every Claude Code session. The
