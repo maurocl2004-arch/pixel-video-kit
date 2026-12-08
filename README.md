@@ -127,8 +127,6 @@ start the music on a bar, and with `play` you stop it for a silence.
 Pixel Video Kit is free and stays free. If it saves you a day of editing or makes you smile, you can buy me a coffee. The cactus won't
 call to thank you, but I will be happy.
 
-<a href="https://ko-fi.com/mauroclaessens"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" height="40" alt="Buy me a coffee at ko-fi.com"></a>
-
 <!-- donate -->
 
 <img src="docs/donate.png" width="600" alt="A QR code for your banking app. The name and the account number are below.">
@@ -138,6 +136,8 @@ Are you reading this on your phone? Then copy the account number of mauro claess
 ```text
 BE27 0018 7658 8773
 ```
+
+Want a thank you? Put your GitHub name in the message of your payment, and I'll add you to the list of coffee heroes on this page.
 
 <!-- /donate -->
 
