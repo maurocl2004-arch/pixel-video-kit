@@ -55,7 +55,12 @@ const studio = (at, text, { kind = "sfx", seconds = 3, bpm, seed = 1, gain = 1, 
 /** Somebody says something. The music makes room for it. */
 const say = (at, text, { voice = "af_heart", speed = 1.1, gain = 1 } = {}) => {
   const file = `voice/${voice}-${speed}-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.wav`;
-  if (collecting) { if (!existsSync(file)) missing.set(file, { text, voice, speed, file }); return; }
+  if (collecting) {
+    // Kokoro takes no breath between two sentences in one line. Lines that are already made keep their voice file and pass.
+    if (!existsSync(file) && /[.!?…]\s+\S/.test(text)) throw new Error(`"${text}" is more than one sentence: give each its own say(), about 0.3 seconds after the last one ends`);
+    if (!existsSync(file)) missing.set(file, { text, voice, speed, file });
+    return;
+  }
   const quiet = "silenceremove=start_periods=1:start_threshold=-45dB", raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-af",
     `${quiet},areverse,${quiet},areverse,highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80`, "-ar", String(rate), "-ac", "1", "-f", "f32le", "-"], { maxBuffer: 1e8 });
   const voiceOver = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), from = Math.round(at * rate);
@@ -66,6 +71,8 @@ const say = (at, text, { voice = "af_heart", speed = 1.1, gain = 1 } = {}) => {
 /** Nobody talks through somebody else or past the end, and the music is at a third while they talk. */
 const makeRoom = (name, length) => {
   lines.sort((a, b) => a.from - b.from).forEach(({ text, from, to }, i) => {
+    // LINES=1 npm run sound: when every line starts and ends, to find silences where nothing happens.
+    if (process.env.LINES) console.log(`${name}  ${from.toFixed(2)}-${to.toFixed(2)}  ${i ? `(${(from - lines[i - 1].to).toFixed(2)} s quiet)  ` : ""}${text}`);
     const limit = lines[i + 1]?.from ?? length;
     if (to > limit) throw new Error(`${name}: "${text}" lasts until ${to.toFixed(2)}, but has to be over at ${limit.toFixed(2)}`);
     for (let s = Math.max(0, Math.floor((from - 0.12) * rate)); s < Math.min(left.length, (to + 0.2) * rate); s++) {

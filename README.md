@@ -77,6 +77,11 @@ say(0.3, "My plants text me now.", { voice: "af_heart", speed: 1.15 });
 
 The number is the second it starts on. There is a [list of voices](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md).
 
+One sentence per line: Kokoro takes no breath between two sentences in one line, so `sound.mjs` stops at a new line with two.
+Give the next sentence its own `say()`, about 0.3 seconds after the first one ends. `LINES=1 npm run sound` shows when every line
+starts and ends, and how long it is quiet in between: say each line when it happens on screen, and leave no long silence where
+nothing happens.
+
 ### Music without installing anything else
 
 ```js
